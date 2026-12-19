@@ -153,4 +153,3 @@ if (stored) {
   writeState(emptyState('immunefi'));
 }
 refresh(false);
-loadAnalytics();
