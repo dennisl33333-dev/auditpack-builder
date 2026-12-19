@@ -1,0 +1,154 @@
+  const blocks = checks.filter((c) => c.level === 'block');
+  const warns = checks.filter((c) => c.level === 'warn');
+  const tips = checks.filter((c) => c.level === 'tip');
+  const parts = [
+    group('Fix before you submit', 'block', blocks),
+    group(warns.length ? 'Warnings' : '', 'warn', warns),
+    group('Tips', 'tip', tips),
+  ].filter(Boolean);
+  if (!parts.length) {
+    const empty = document.createElement('p');
+    empty.className = 'checks-empty';
+    empty.textContent = 'Load the sample, or start typing. The readiness check lists every gap as you write, and the report preview follows your fields.';
+    checksEl.appendChild(empty);
+    return;
+  }
+  for (const p of parts) checksEl.appendChild(p);
+}
+
+function refresh(trackEvents) {
+  const state = readState();
+  const result = checkPack(state);
+  const report = buildReport(state);
+  const copy = STATUS_COPY[result.status];
+
+  badge.textContent = copy.label;
+  badge.className = `badge ${copy.cls}`;
+  if (result.status === 'empty') {
+    resultTitle.textContent = copy.title;
+    resultSub.textContent = copy.sub;
+  } else {
+    resultTitle.textContent = result.status === 'blocked' ? 'Fix the blocking gaps first.' : result.status === 'almost' ? 'Close the remaining warnings.' : 'Every check passed.';
+    const bits = [];
+    if (result.blockers) bits.push(`${result.blockers} blocking ${result.blockers === 1 ? 'gap' : 'gaps'}`);
+    if (result.warnings) bits.push(`${result.warnings} ${result.warnings === 1 ? 'warning' : 'warnings'}`);
+    if (result.tips) bits.push(`${result.tips} ${result.tips === 1 ? 'tip' : 'tips'}`);
+    resultSub.textContent = `${result.platform} · ${bits.join(' · ') || 'no open items'}`;
+  }
+
+  const title = (state.title || '').trim();
+  titleCount.textContent = String(title.length);
+  titleCount.style.color = state.platform === 'codehawks' && title.length > 250 ? 'var(--red)' : '';
+
+  renderChecks(result.checks);
+  previewEl.textContent = report;
+  save(state);
+
+  if (trackEvents && hasAnyContent(state) && !startedTracked) {
+    startedTracked = true;
+    track('builder_started', { platform: state.platform });
+  }
+  return { state, result, report };
+}
+
+function onInput(evt) {
+  if (evt && evt.target && evt.target.name === 'platform') {
+    const platform = evt.target.value;
+    const current = readState();
+    // switching platform: keep the claimed severity when the new platform offers it
+    applyPlatform(platform, current.severity);
+    track('platform_selected', { platform });
+  }
+  refresh(true);
+}
+
+// ---------- actions ----------
+function loadSample(platform) {
+  const state = readState();
+  if (hasAnyContent(state) && state.title.trim() && !/fictional sample|ExampleVault/.test(state.title)) {
+    if (!window.confirm('Replace the current draft with the worked sample (fictional ExampleVault finding)?')) return;
+  }
+  const sample = sampleState(platform);
+  writeState(sample);
+  refresh(true);
+  track('sample_loaded', { platform });
+}
+
+function clearAll() {
+  const state = readState();
+  if (hasAnyContent(state) && !window.confirm('Clear every field in this draft?')) return;
+  writeState(emptyState(state.platform));
+  refresh(false);
+  track('draft_cleared', { platform: state.platform });
+}
+
+async function copyReport() {
+  const { state, result, report } = refresh(false);
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(report);
+    ok = true;
+  } catch (err) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = report;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (err2) {
+      ok = false;
+    }
+  }
+  const old = copyBtn.textContent;
+  copyBtn.textContent = ok ? 'Copied' : 'Select the preview and copy';
+  window.setTimeout(() => {
+    copyBtn.textContent = old;
+  }, 1600);
+  track('pack_copied', { platform: state.platform, status: result.status, ok });
+}
+
+function downloadReport() {
+  const { state, result, report } = refresh(false);
+  const blob = new Blob([report], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${state.platform}-${slugify(state.title)}.md`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  track('pack_downloaded', { platform: state.platform, status: result.status });
+}
+
+// ---------- wiring ----------
+const form = $('pack-form');
+form.addEventListener('input', onInput);
+form.addEventListener('change', onInput);
+form.addEventListener('submit', (e) => e.preventDefault());
+
+sampleBtn.addEventListener('click', () => loadSample(readState().platform));
+heroSampleBtn.addEventListener('click', () => {
+  $('builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  loadSample(readState().platform);
+});
+clearBtn.addEventListener('click', clearAll);
+copyBtn.addEventListener('click', copyReport);
+downloadBtn.addEventListener('click', downloadReport);
+
+for (const a of document.querySelectorAll('[data-offer]')) {
+  a.addEventListener('click', () => track('upsell_clicked', { product: a.getAttribute('data-offer') }));
+}
+
+const stored = load();
+if (stored) {
+  writeState(stored);
+} else {
+  writeState(emptyState('immunefi'));
+}
+refresh(false);
+loadAnalytics();

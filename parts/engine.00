@@ -1,0 +1,172 @@
+// Audit Pack Builder engine.
+// Pure functions only: no DOM, no network. Shared by the browser app and the tests.
+
+export const VERSION = '1.0.0';
+export const CHECKED_DATE = '2026-12-19';
+
+export const PLATFORMS = {
+  immunefi: {
+    id: 'immunefi',
+    name: 'Immunefi',
+    short: 'Bug bounty or audit competition',
+    severityOptions: ['Critical', 'High', 'Medium', 'Low'],
+    summaryLabel: 'Brief/Intro',
+    detailsLabel: 'Vulnerability details',
+    titleLimit: null,
+  },
+  cantina: {
+    id: 'cantina',
+    name: 'Cantina',
+    short: 'Audit competition',
+    severityOptions: ['Critical', 'High', 'Medium', 'Low'],
+    summaryLabel: 'Summary',
+    detailsLabel: 'Finding description',
+    titleLimit: null,
+  },
+  codehawks: {
+    id: 'codehawks',
+    name: 'CodeHawks',
+    short: 'Cyfrin CodeHawks contest',
+    severityOptions: ['High', 'Medium', 'Low'],
+    summaryLabel: 'Summary',
+    detailsLabel: 'Vulnerability details',
+    titleLimit: 250,
+  },
+};
+
+export const FIELD_LABELS = {
+  programName: 'Program or contest name',
+  assetName: 'Asset name',
+  assetUrl: 'Asset URL or address',
+  commit: 'Commit hash',
+  location: 'File and line range',
+  title: 'Title',
+  summary: 'Summary',
+  details: 'Vulnerability details',
+  attackPath: 'Attack path',
+  impactText: 'Impact',
+  impactCategory: 'Selected impact (Immunefi)',
+  riskBreakdown: 'Risk breakdown',
+  likelihoodText: 'Likelihood explanation',
+  pocFile: 'PoC test file',
+  pocRequirements: 'PoC requirements',
+  pocCommand: 'PoC run command',
+  pocCode: 'PoC code',
+  pocOutput: 'PoC output',
+  pocExpected: 'Expected vs actual',
+  recommendation: 'Recommendation',
+  references: 'References',
+  toolsUsed: 'Tools used',
+  limitations: 'Limits and non-claims',
+  knownIssuesNote: 'Known issues checked',
+};
+
+export const TEXT_FIELDS = Object.keys(FIELD_LABELS);
+
+// Cantina's published severity matrix (Submission Guidelines, checked 2026-12-19).
+// Note: Cantina's competition severity page differs for High likelihood + Medium impact.
+export const CANTINA_MATRIX = {
+  High: { High: 'High', Medium: 'Medium', Low: 'Medium' },
+  Medium: { High: 'High', Medium: 'Medium', Low: 'Low' },
+  Low: { High: 'Medium', Medium: 'Low', Low: 'Informational' },
+};
+
+export function cantinaMatrix(likelihood, impact) {
+  return CANTINA_MATRIX[likelihood]?.[impact] ?? null;
+}
+
+export function emptyState(platform = 'immunefi') {
+  return {
+    platform: PLATFORMS[platform] ? platform : 'immunefi',
+    programName: '',
+    assetName: '',
+    assetUrl: '',
+    commit: '',
+    location: '',
+    severity: 'High',
+    likelihood: '',
+    impactLevel: '',
+    impactCategory: '',
+    title: '',
+    summary: '',
+    details: '',
+    attackPath: '',
+    impactText: '',
+    riskBreakdown: '',
+    likelihoodText: '',
+    pocFile: '',
+    pocRequirements: '',
+    pocCommand: '',
+    pocCode: '',
+    pocOutput: '',
+    pocExpected: '',
+    recommendation: '',
+    references: '',
+    toolsUsed: '',
+    limitations: '',
+    knownIssuesNote: '',
+    knownIssuesChecked: false,
+    localForkChecked: false,
+  };
+}
+
+export function normalizeState(raw) {
+  const platform = raw && PLATFORMS[raw.platform] ? raw.platform : 'immunefi';
+  const base = emptyState(platform);
+  const out = { ...base };
+  if (!raw || typeof raw !== 'object') return out;
+  for (const key of Object.keys(base)) {
+    if (key === 'platform') continue;
+    if (typeof base[key] === 'boolean') out[key] = Boolean(raw[key]);
+    else if (raw[key] != null) out[key] = String(raw[key]);
+  }
+  if (!PLATFORMS[platform].severityOptions.includes(out.severity)) {
+    out.severity = PLATFORMS[platform].severityOptions[0];
+  }
+  return out;
+}
+
+function has(v) {
+  return typeof v === 'string' && v.trim().length > 0;
+}
+
+export function isHighPoCRequired(platform, severity) {
+  if (platform === 'cantina' || platform === 'immunefi') {
+    return ['Critical', 'High', 'Medium'].includes(severity);
+  }
+  return false;
+}
+
+export function isLikelyCode(code) {
+  const t = String(code || '').replace(/```[a-zA-Z0-9_-]*/g, '').trim();
+  if (t.length < 20) return false;
+  if (/\bpragma[ \t]+solidity\b|\bcontract[ \t]+[A-Z_]\w*|\bfunction[ \t]+\w+[ \t]*\([^)]*\)[ \t]*(external|public|internal|private|view|pure|payable)/.test(t)) return true;
+  if (/^\s*(def\s+\w+\s*\(|from\s+\w+\s+import\b|import\s+\w+\s*$|class\s+\w+)/m.test(t)) return true;
+  if (/\bdescribe\s*\(|\bit\s*\(\s*['"`]|\bexpect\s*\(|\bassert\w*\s*\(/.test(t)) return true;
+  if (/^\s*(#!\/|\$\s)/m.test(t)) return true;
+  if (/[;{}]|=>/.test(t) && /\w+\s*[=(]/.test(t)) return true;
+  return false;
+}
+
+export function guessLang(code) {
+  const t = String(code || '');
+  if (/\bpragma[ \t]+solidity\b|\bcontract[ \t]+[A-Z_]\w*/.test(t)) return 'solidity';
+  if (/\bfunction[ \t]+\w+[ \t]*\([^)]*\)[ \t]*(external|public|internal|private|view|pure|payable)/.test(t)) return 'solidity';
+  if (/^\s*(def\s+\w+\s*\(|from\s+\w+\s+import\b)/m.test(t)) return 'python';
+  if (/\bdescribe\s*\(|\bit\s*\(\s*['"`]|\bexpect\s*\(/.test(t)) return 'javascript';
+  if (/^\s*(#!\/|\$\s)/m.test(t)) return 'bash';
+  if (/=>/.test(t) && /:/.test(t)) return 'typescript';
+  return '';
+}
+
+export function fenceCode(code) {
+  const t = String(code || '').trim();
+  if (!t) return '';
+  if (t.startsWith('```') && /\n```[a-zA-Z0-9_-]*\s*$/.test(t)) return t;
+  const runs = [...t.matchAll(/`+/g)].map((m) => m[0].length);
+  const longest = runs.length ? Math.max(...runs) : 0;
+  const fence = '`'.repeat(Math.max(3, longest + 1));
+  return `${fence}${guessLang(t)}\n${t}\n${fence}`;
+}
+
+export function slugify(text) {
