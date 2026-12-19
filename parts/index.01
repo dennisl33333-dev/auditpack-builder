@@ -1,3 +1,7 @@
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="commit">Commit hash</label>
             <input type="text" id="commit" placeholder="40 hex characters" spellcheck="false">
             <p class="hint">The commit the deployed code was built from. CodeHawks pins it for you.</p>
           </div>
@@ -92,5 +96,3 @@
             <input type="text" id="pocRequirements" placeholder="Foundry, RPC_URL for the fork block">
           </div>
         </div>
-        <div class="field">
-          <label for="pocCommand">Run command</label>
