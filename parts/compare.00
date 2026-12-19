@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="compare">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,16 +11,6 @@
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPjxwYXRoIGQ9Ik0xMCAyMGw0LTVsMyAzbDUtN3YxMEgxMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=">
 <link rel="stylesheet" href="styles.css">
-<style>
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin:18px 0}
-table.compare{border-collapse:collapse;width:100%;min-width:780px;font-size:.9rem}
-table.compare th,table.compare td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-table.compare thead th{background:var(--surface);font-size:.82rem}
-table.compare tbody th{font-weight:600;width:150px;color:var(--ink)}
-table.compare tr:last-child td,table.compare tr:last-child th{border-bottom:0}
-table.compare td{color:var(--muted)}
-.guide-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-</style>
 </head>
 <body id="top">
 <header class="site-header">
@@ -64,3 +54,14 @@ table.compare td{color:var(--muted)}
 
 <section class="wrap section">
   <h2>What all three venues expect</h2>
+  <div class="cards-3">
+    <article class="info-card">
+      <h3>Scope is pinned</h3>
+      <p>The asset name matches the scope list. The commit is the full 40-character hash. The file and line range point at the root cause.</p>
+    </article>
+    <article class="info-card">
+      <h3>Impact carries a number</h3>
+      <p>Who loses what, how much, in which token, at which block or price. The number matches the output of your PoC run.</p>
+    </article>
+    <article class="info-card">
+      <h3>Known issues are ruled out</h3>
