@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-page="cantina-template">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantina finding template: the 7 sections and what to write in each (December 2026)</title>
+<meta name="description" content="The Cantina finding template, section by section: Summary, Finding Description, Attack Path, Impact Explanation, Likelihood Explanation, Proof of Concept and Recommendation, plus severity rules. Checked 19 December 2026.">
+<link rel="canonical" href="https://auditpack-builder.vercel.app/cantina-finding-template.html">
+<meta property="og:title" content="Cantina finding template: the 7 sections explained">
+<meta property="og:description" content="What to write in each Cantina finding section, how severity comes from impact × likelihood, and the PoC rule. Checked 19 December 2026.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPjxwYXRoIGQ9Ik0xMCAyMGw0LTVsMyAzbDUtN3YxMEgxMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M10 20l4-5 3 3 5-7v10H10z" fill="#fff"/></svg>
+      Audit Pack Builder
+    </a>
+    <nav aria-label="Site">
+      <a href="index.html#builder">Builder</a>
+      <a href="compare.html">Compare formats</a>
+      <a href="immunefi-report-template.html">Immunefi template</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="index.html#help">Paid help</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap section">
+  <p class="eyebrow">Template guide · checked 19 December 2026</p>
+  <h1>The Cantina finding template, section by section.</h1>
+  <p class="lede">These seven sections come from Cantina's Submission Guidelines and Finding Submission Examples. Here is what to write in each one, and the mistake that gets findings rejected. Cantina contests are time-boxed, so read the live contest page and its rules before you submit. Its rules win over this page.</p>
+</section>
+
+<section class="wrap section">
+  <div class="cards-3">
+    <article class="info-card">
+      <h3>1. Summary</h3>
+      <p>Two or three sentences: what is wrong and what it leads to. A reviewer should understand the finding without reading further.</p>
+    </article>
+    <article class="info-card">
+      <h3>2. Finding Description</h3>
+      <p>The root cause, the smallest code excerpt in a fenced code block, and why the existing checks do not stop the attack. Name the file and line range. Show the path against the code in scope today: Cantina treats speculation about future code as invalid.</p>
+    </article>
+    <article class="info-card">
+      <h3>3. Attack Path</h3>
+      <p>The attack as numbered steps, from the attacker's first action to the broken state. Each step names the function it calls and the condition that lets it pass.</p>
+    </article>
+    <article class="info-card">
+      <h3>4. Impact Explanation</h3>
+      <p>Who loses what and how much, in which token, at which block or price. Pick the Impact level your finding meets in the matrix, and make the number match what your PoC measures.</p>
+    </article>
+    <article class="info-card">
+      <h3>5. Likelihood Explanation</h3>
+      <p>Pick the Likelihood level. Explain the preconditions, the attacker's position and the capital required. Cantina sets severity as impact × likelihood, so a weak likelihood argument lowers the payout.</p>
+    </article>
+    <article class="info-card">
+      <h3>6. Proof of Concept</h3>
+      <p>Runnable code, the exact run command, the output you got and expected vs actual. A coded PoC is required for High and Medium findings before the competition ends, unless your reputation is above 80, functions are missing, or the contest page says otherwise. Run it on a local fork only.</p>
+    </article>
+    <article class="info-card">
+      <h3>7. Recommendation</h3>
+      <p>The fix, in the file and function it belongs to. A short diff fits well here: set state before the external call, or add the guard the code is missing.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Severity: impact × likelihood</h2>
+  <p>Cantina derives the severity from two levels, not from the label in your title. The free builder compares your claim with Cantina's published matrix and shows a warning when the claim does not match.</p>
+  <p>One matrix cell differs between two Cantina pages: High likelihood with Medium impact. If your finding lands there, say which Cantina page you used. The builder flags that cell and asks for the same note.</p>
+</section>
+
+<section class="wrap section">
+  <h2>Before you submit</h2>
+  <p>Pin the full 40-character commit. Name the asset exactly as the scope list does, with its URL or address. Name the file and line range. Check the known issues: the README, acknowledged risks, linked audits and public issues. Name the closest known issue and say why this finding differs.</p>
+  <p>Watch the clock: Cantina contests close at a set time, and a complete report that arrives late earns nothing. Re-read the contest page on submit day, because each contest adds its own rules.</p>
+  <div class="hero-cta">
