@@ -1,0 +1,80 @@
+  // --- Summary ---
+  if (!has(s.summary)) {
+    add('block', 'summary-missing',
+      p === 'cantina' ? 'Write the Summary: two or three sentences on what is wrong and what it leads to.'
+        : p === 'immunefi' ? 'Write the Brief/Intro: one short paragraph on what is broken and what happens if it is used.'
+          : 'Write the Summary: a brief overview of the vulnerability.');
+  } else {
+    const len = s.summary.trim().length;
+    if (p === 'immunefi' && len > 900) add('warn', 'summary-long', `Brief/Intro should be one short paragraph. Yours is ${len} characters; move detail to Vulnerability Details.`);
+    if (p === 'cantina' && len > 700) add('warn', 'summary-long', `Summary should be two or three sentences. Yours is ${len} characters; move detail to Finding Description.`);
+    if (len < 60) add('warn', 'summary-short', 'Too short. State what is broken and what it leads to.');
+  }
+
+  // --- Details ---
+  if (!has(s.details)) {
+    add('block', 'details-missing', 'Write the vulnerability details: the root cause, where it lives and why the surrounding checks do not stop it.');
+  } else {
+    const d = s.details.trim();
+    if (d.length < 150) add('warn', 'details-short', 'Add the root cause, the code path and why existing checks do not stop the attack.');
+    if (!/```/.test(d)) add('tip', 'details-code', 'Include the smallest code excerpt that shows the root cause, in a fenced code block.');
+    if (d.length < 150 && /https?:\/\//.test(d)) add('warn', 'details-link-only', 'Do not leave the explanation to an external link. Content outside the submission may not be read.');
+  }
+  if (p === 'cantina' && !has(s.attackPath)) {
+    add('warn', 'attack-path-missing', 'Add the attack path as numbered steps from the live state to the impact.');
+  }
+
+  // --- Impact ---
+  if (!has(s.impactText)) {
+    add('block', 'impact-missing', 'Describe the impact: who loses what and how much.');
+  } else {
+    const t = s.impactText.trim();
+    if (!/\d/.test(t)) add('warn', 'impact-not-quantified', 'Quantify the loss: who loses how much, in which token or currency, at which block or price.');
+    if (t.length < 50) add('warn', 'impact-short', 'Explain the impact in more than one line.');
+  }
+  if (p === 'immunefi' && !has(s.riskBreakdown) && has(s.impactText)) {
+    add('tip', 'risk-breakdown-missing', "Add the risk breakdown: capital needed, preconditions, privileges and the program's downgrade clauses.");
+  }
+  if (p === 'cantina' && has(s.likelihood) && !has(s.likelihoodText)) {
+    add('tip', 'likelihood-text-missing', 'Explain the likelihood: who triggers it and how each precondition is reached from the current state.');
+  }
+
+  // --- PoC ---
+  const code = String(s.pocCode || '').trim();
+  const required = isHighPoCRequired(p, s.severity);
+  if (!code) {
+    if (required) {
+      add('block', 'poc-missing',
+        p === 'cantina'
+          ? 'Cantina requires a coded PoC for High and Medium findings before the competition ends (exceptions: reputation 80 or above, missing functions, or the competition page says otherwise).'
+          : 'Paste a runnable PoC. Immunefi treats a report without a working PoC as incomplete, and a list of steps is not a PoC.');
+    } else if (p === 'codehawks' && ['High', 'Medium'].includes(s.severity)) {
+      add('warn', 'poc-missing', 'A coded PoC is highly recommended on CodeHawks. Submissions that lack sufficient proof risk invalidation.');
+    } else if (p === 'immunefi' || p === 'cantina') {
+      add('tip', 'poc-missing-low', 'Low findings are often accepted without a PoC, but one makes the report stronger.');
+    } else {
+      add('tip', 'poc-missing', 'Low findings are judged on the report. Add a PoC if you can.');
+    }
+  } else {
+    if (!isLikelyCode(code)) {
+      add('warn', 'poc-not-code', 'The PoC field looks like steps or pseudocode. Triagers need runnable code: a Foundry or Hardhat test, script or contract.');
+    }
+    if (!has(s.pocCommand)) add('warn', 'poc-command-missing', 'Add the exact command that runs the PoC.');
+    if (!has(s.pocOutput)) add('warn', 'poc-output-missing', 'Paste the output you got when you ran the PoC.');
+    else if (!/\d/.test(s.pocOutput)) add('tip', 'poc-output-number', 'Show the number that proves the impact in the output (the balance drained, the amount minted).');
+    if (!has(s.pocExpected)) add('warn', 'poc-expected-missing', 'State the output next to what you expected. Cantina asks for this; every triager benefits.');
+    if (!has(s.pocFile)) add('tip', 'poc-file-missing', 'Name the test file the PoC lives in.');
+    if (!s.localForkChecked) {
+      add('warn', 'local-fork-unchecked',
+        p === 'immunefi'
+          ? 'Confirm you ran the PoC on a local fork. Running against mainnet or a public testnet is grounds for a permanent ban on Immunefi.'
+          : 'Confirm you ran the PoC locally against the audit branch, never against live systems.');
+    }
+  }
+
+  // --- Known issues ---
+  if (!s.knownIssuesChecked) add('warn', 'known-issues-unchecked', 'Check the known issues: the program or contest README, acknowledged risks, linked audits and public issues. Known issues are invalid.');
+  if (!has(s.knownIssuesNote)) add('tip', 'known-issues-note', 'Name the closest known issue or audit finding and why this differs. It answers the most common rejection before it is raised.');
+
+  // --- Recommendation, tools, references ---
+  if (!has(s.recommendation)) add('warn', 'recommendation-missing', 'Suggest a fix in the file and function it belongs to. All three platforms ask for a recommendation.');
