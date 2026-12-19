@@ -8,6 +8,7 @@
 <meta property="og:title" content="Audit Pack Builder — build a triage-ready audit submission">
 <meta property="og:description" content="Immunefi, Cantina and CodeHawks report structure plus a pre-submit readiness check. Free, no account.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://auditpack-builder.vercel.app/">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPjxwYXRoIGQ9Ik0xMCAyMGw0LTVsMyAzbDUtN3YxMEgxMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
@@ -35,6 +36,7 @@
     <nav aria-label="Page sections">
       <a href="#builder">Builder</a>
       <a href="#checks">What it checks</a>
+      <a href="compare.html">Compare formats</a>
       <a href="#sources">Sources</a>
       <a href="#help">Paid help</a>
       <a href="#faq">FAQ</a>
