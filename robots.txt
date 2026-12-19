@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://auditpack-builder.vercel.app/sitemap.xml
