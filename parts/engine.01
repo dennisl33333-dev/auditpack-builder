@@ -1,0 +1,132 @@
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[`*_~]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'finding';
+}
+
+function pocBlock(s, platform) {
+  const parts = [];
+  if (has(s.pocFile)) parts.push(`**Test file:** \`${s.pocFile.trim()}\``);
+  if (has(s.pocRequirements)) parts.push(`**Extra requirements:** ${s.pocRequirements.trim()}`);
+  const code = String(s.pocCode || '').trim();
+  if (code) {
+    parts.push('**PoC code:**');
+    parts.push(fenceCode(code));
+  }
+  if (has(s.pocCommand)) {
+    parts.push('**Run:**');
+    parts.push('```bash\n' + s.pocCommand.trim() + '\n```');
+  }
+  if (has(s.pocOutput)) {
+    parts.push('**Output:**');
+    parts.push('```text\n' + s.pocOutput.trim() + '\n```');
+  }
+  if (has(s.pocExpected)) parts.push(`**Expected vs actual:** ${s.pocExpected.trim()}`);
+  if (!parts.length) return '';
+  const note =
+    platform === 'immunefi'
+      ? 'Run this on a local fork. Never run it against mainnet or a public testnet.'
+      : platform === 'cantina'
+        ? 'Runs on the audit branch. Never run it against live systems.'
+        : 'Runs against the contest repository locally.';
+  return parts.join('\n\n') + `\n\n_${note}_`;
+}
+
+function scopeBullets(s, platform) {
+  const out = [];
+  if (has(s.assetName)) {
+    out.push(`- **Asset in scope:** ${s.assetName.trim()}${has(s.assetUrl) ? ` — ${s.assetUrl.trim()}` : ''}`);
+  } else if (has(s.assetUrl)) {
+    out.push(`- **Asset:** ${s.assetUrl.trim()}`);
+  }
+  if (has(s.commit)) out.push(`- **Source commit:** \`${s.commit.trim()}\``);
+  if (has(s.location)) out.push(`- **Location:** ${s.location.trim()}`);
+  return out.join('\n');
+}
+
+function section(out, heading, body, optional = false) {
+  if (optional && !has(body)) return;
+  out.push(`## ${heading}`, '', has(body) ? body.trim() : '_Not provided yet._', '');
+}
+
+export function formFieldLines(s) {
+  const lines = [];
+  const p = s.platform;
+  if (has(s.programName)) lines.push(`- Program or contest: ${s.programName.trim()}`);
+  if (p === 'immunefi') {
+    if (has(s.assetName)) lines.push(`- Asset: ${s.assetName.trim()}${has(s.assetUrl) ? ` — ${s.assetUrl.trim()}` : ''}`);
+    if (has(s.impactCategory)) lines.push(`- Impact selected from the program's list: ${s.impactCategory.trim()}`);
+    lines.push(`- Severity: ${s.severity}`);
+  } else if (p === 'cantina') {
+    lines.push(`- Severity: ${s.severity}`);
+    if (has(s.likelihood)) lines.push(`- Likelihood: ${s.likelihood.trim()}`);
+    if (has(s.impactLevel)) lines.push(`- Impact level: ${s.impactLevel.trim()}`);
+  } else {
+    lines.push(`- Severity: ${s.severity}`);
+    if (has(s.commit)) lines.push(`- Contest commit: \`${s.commit.trim()}\``);
+  }
+  lines.push(`- Title: ${has(s.title) ? s.title.trim() : '_Not provided yet._'}`);
+  return lines;
+}
+
+export function buildReport(raw) {
+  const s = normalizeState(raw);
+  const p = s.platform;
+  const out = [];
+  out.push(`<!-- Audit Pack Builder by Ultiwrite · v${VERSION} · formats checked ${CHECKED_DATE} -->`);
+  out.push('<!-- Read the live program or contest page before you submit. Its rules win over this template. -->');
+  out.push('');
+  out.push("**Form fields (copy into the platform's boxes)**");
+  out.push('');
+  out.push(...formFieldLines(s));
+  out.push('');
+  out.push('---');
+  out.push('');
+  out.push(`# ${has(s.title) ? s.title.trim() : 'Untitled finding'}`);
+  out.push('');
+
+  if (p === 'immunefi') {
+    section(out, 'Brief/Intro', s.summary);
+    const details = [s.details.trim()];
+    const scope = scopeBullets(s, p);
+    if (scope) details.push('', scope);
+    section(out, 'Vulnerability Details', details.join('\n'));
+    section(out, 'Impact', s.impactText);
+    if (has(s.impactCategory)) {
+      out.push(`**Impact selected from the program's Impacts in Scope:** ${s.impactCategory.trim()}`, '');
+    }
+    section(out, 'Risk Breakdown', s.riskBreakdown, true);
+    section(out, 'Recommendation', s.recommendation);
+    section(out, 'Proof of Concept', pocBlock(s, p), true);
+    section(out, 'Limits and non-claims', s.limitations, true);
+    section(out, 'Known issues checked', s.knownIssuesNote, true);
+    section(out, 'References', s.references, true);
+  } else if (p === 'cantina') {
+    section(out, 'Summary', s.summary);
+    const details = [s.details.trim()];
+    const scope = scopeBullets(s, p);
+    if (scope) details.push('', scope);
+    section(out, 'Finding Description', details.join('\n'));
+    section(out, 'Attack Path', s.attackPath);
+    const impact = [];
+    if (has(s.impactText)) impact.push(s.impactText.trim());
+    if (has(s.impactLevel)) impact.push('', `**Impact level:** ${s.impactLevel.trim()}`);
+    section(out, 'Impact Explanation', impact.join('\n'));
+    const likelihood = [];
+    if (has(s.likelihoodText)) likelihood.push(s.likelihoodText.trim());
+    const tags = [];
+    if (has(s.likelihood)) tags.push(`**Likelihood:** ${s.likelihood.trim()}`);
+    tags.push(`**Severity claimed:** ${s.severity}`);
+    if (tags.length) likelihood.push('', tags.join(' · '));
+    section(out, 'Likelihood Explanation', likelihood.join('\n'));
+    section(out, 'Proof of Concept', pocBlock(s, p), true);
+    section(out, 'Recommendation', s.recommendation);
+    section(out, 'Limits and non-claims', s.limitations, true);
+    section(out, 'Known issues checked', s.knownIssuesNote, true);
+    section(out, 'References', s.references, true);
+  } else {
+    section(out, 'Summary', s.summary);
+    const details = [s.details.trim()];
+    const scope = scopeBullets(s, p);

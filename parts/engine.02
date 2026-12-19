@@ -1,0 +1,90 @@
+    if (scope) details.push('', scope);
+    section(out, 'Vulnerability Details', details.join('\n'));
+    section(out, 'Impact', s.impactText);
+    section(out, 'Tools Used', s.toolsUsed);
+    section(out, 'Recommended Mitigation', s.recommendation);
+    section(out, 'Proof of Concept', pocBlock(s, p), true);
+    section(out, 'Limits and non-claims', s.limitations, true);
+    section(out, 'Known issues checked', s.knownIssuesNote, true);
+    section(out, 'References', s.references, true);
+  }
+
+  const status = checkPack(s).status;
+  if (status !== 'ready') {
+    out.push('---', '', '_Readiness check: this pack still has open items. Run it through the Audit Pack Builder before you submit._', '');
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+}
+
+const PLACEHOLDER_RE = /\b(TODO|TBD|FIXME|XXX)\b|\[insert[^\]]*\]|\{\{[^}]*\}\}|<your [^>]*>/i;
+const VULN_WORDS_RE =
+  /[`_]|\b(reentrancy|access control|authori[sz]ation|overflow|underflow|precision|rounding|signature|replay|front[- ]?run|sandwich|oracle|slippage|unchecked|missing|incorrect|improper|logic|validation|initiali[sz]ation|delegatecall|grief|freez|drain|bypass|accounting|invariant|denial|dos|race|approval|inflation|truncat|stale|withdraw|theft|steal|loss|locked|brick|mint|burn|liquidat|decimal|share)/i;
+const FUTURE_RE =
+  /\bin the future\b|\bfuture integration\b|\bfuture code\b|\bonce [^.\n]{2,60} (is|are) (added|upgraded|integrated)\b|\bif (the team|they) (later|ever)\b|\bhypothetical\b/i;
+
+export function checkPack(raw) {
+  const s = normalizeState(raw);
+  const p = s.platform;
+  const checks = [];
+  const add = (level, id, text) => checks.push({ level, id, text });
+  const platform = PLATFORMS[p];
+
+  // --- Title ---
+  if (!has(s.title)) {
+    add('block', 'title-missing', 'Add a title: name the vulnerability class, the function and the consequence.');
+  } else {
+    const t = s.title.trim();
+    if (p === 'codehawks' && t.length > 250) {
+      add('block', 'title-limit', `CodeHawks asks for a title under 250 characters. Yours is ${t.length}.`);
+    } else if (t.length > 250) {
+      add('warn', 'title-long', `Your title is ${t.length} characters. Keep the mechanism and the consequence in one sentence.`);
+    } else if (t.length < 25) {
+      add('warn', 'title-short', 'Your title is very short. State the mechanism and the consequence.');
+    }
+    if (!VULN_WORDS_RE.test(t)) {
+      add('tip', 'title-shape', 'Try this shape: "Reentrancy in `withdraw` lets an attacker drain the vault". Triagers scan for mechanism and consequence.');
+    }
+  }
+
+  // --- Scope ---
+  if (!has(s.programName)) add('tip', 'program-missing', 'Add the program or contest name so the pack names its target.');
+  if (!has(s.assetName)) {
+    if (p === 'codehawks') add('tip', 'asset-missing', 'Optionally name the contract in scope so the judge finds it fast.');
+    else add('warn', 'asset-missing', 'Name the asset exactly as the program lists it under Assets in Scope.');
+  } else if (p !== 'codehawks' && !has(s.assetUrl)) {
+    add('warn', 'asset-url-missing', 'Add the asset URL or address exactly as the program lists it.');
+  }
+  if (!has(s.commit)) {
+    if (p === 'codehawks') add('tip', 'commit-missing', 'Contest repositories are pinned by the contest. Add the audit commit if the form allows it.');
+    else add('warn', 'commit-missing', 'Pin the full commit the deployed code was built from (40 hex characters).');
+  } else if (!/^[0-9a-f]{40}$/i.test(s.commit.trim())) {
+    add('warn', 'commit-format', 'That does not look like a full commit hash. A git commit is 40 hexadecimal characters.');
+  }
+  if (!has(s.location)) {
+    add('warn', 'location-missing', 'Name the file and the line range (for example `src/Vault.sol` lines 41–58).');
+  } else if (!/\d/.test(s.location)) {
+    add('tip', 'location-lines', 'Add line numbers so the triager lands on the root cause.');
+  }
+
+  // --- Severity ---
+  if (!has(s.severity)) add('block', 'severity-missing', 'Choose a severity.');
+  if (p === 'immunefi' && !has(s.impactCategory)) {
+    add('warn', 'impact-category-missing', "Quote the impact from the program's Impacts in Scope list, word for word. Selecting an impact that does not apply is prohibited on Immunefi.");
+  }
+  if (p === 'cantina') {
+    if (!has(s.likelihood)) add('warn', 'likelihood-missing', 'Pick the Likelihood level. Cantina judges severity as impact × likelihood.');
+    if (!has(s.impactLevel)) add('warn', 'impact-level-missing', 'Pick the Impact level. Cantina judges severity as impact × likelihood.');
+    if (has(s.likelihood) && has(s.impactLevel) && has(s.severity)) {
+      const computed = cantinaMatrix(s.likelihood, s.impactLevel);
+      if (computed && computed !== s.severity) {
+        if (s.likelihood === 'High' && s.impactLevel === 'Medium' && s.severity === 'High') {
+          add('tip', 'matrix-conflict-cell', "Cantina's pages differ for High likelihood + Medium impact: the Submission Guidelines matrix says Medium, the competition severity page says High. Say which page you used.");
+        } else if (s.severity === 'Critical') {
+          add('tip', 'matrix-critical', `The published matrix gives ${computed} for Likelihood ${s.likelihood} and Impact ${s.impactLevel}. Critical exists in Cantina's scale; check that the competition page defines it for this case.`);
+        } else {
+          add('warn', 'matrix-mismatch', `Cantina's published matrix gives ${computed} for Likelihood ${s.likelihood} and Impact ${s.impactLevel}, not ${s.severity}. Judges may downgrade an overstated severity.`);
+        }
+      }
+    }
+  }
+
