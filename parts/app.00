@@ -173,5 +173,5 @@ function group(title, cls, items) {
   return wrap;
 }
 
-function renderChecks(checks) {
+function renderChecks(checks, status) {
   checksEl.innerHTML = '';

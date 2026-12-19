@@ -9,7 +9,9 @@
   if (!parts.length) {
     const empty = document.createElement('p');
     empty.className = 'checks-empty';
-    empty.textContent = 'Load the sample, or start typing. The readiness check lists every gap as you write, and the report preview follows your fields.';
+    empty.textContent = status === 'ready'
+      ? 'No open items. Every check passed. Read the live program or contest page once more before you submit.'
+      : 'Load the sample, or start typing. The readiness check lists every gap as you write, and the report preview follows your fields.';
     checksEl.appendChild(empty);
     return;
   }
@@ -40,7 +42,7 @@ function refresh(trackEvents) {
   titleCount.textContent = String(title.length);
   titleCount.style.color = state.platform === 'codehawks' && title.length > 250 ? 'var(--red)' : '';
 
-  renderChecks(result.checks);
+  renderChecks(result.checks, result.status);
   previewEl.textContent = report;
   save(state);
 
