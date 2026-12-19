@@ -1,3 +1,5 @@
+  <p class="eyebrow">Format sources</p>
+  <h2>Where each structure comes from, checked 19 December 2026.</h2>
   <div class="cards-3">
     <article class="info-card">
       <h3>Immunefi</h3>
@@ -13,7 +15,7 @@
     </article>
   </div>
   <p class="small muted source-note">Platforms change their forms and contests add their own rules. Read the live program or contest page on the day you submit. It wins over this page. Audit competitions on Immunefi and some bounties charge a fee for each report, so have the draft checked before you pay it.</p>
-  <p class="small muted source-note">Free guides: <a href="compare.html">Immunefi vs Cantina vs CodeHawks formats compared</a> · <a href="immunefi-report-template.html">Immunefi report template, section by section</a> · <a href="checklist.html">12-point pre-submit checklist</a>.</p>
+  <p class="small muted source-note">Free guides: <a href="compare.html">Immunefi vs Cantina vs CodeHawks formats compared</a> · <a href="immunefi-report-template.html">Immunefi report template, section by section</a> · <a href="cantina-finding-template.html">Cantina finding template, section by section</a> · <a href="codehawks-report-template.html">CodeHawks report template, section by section</a> · <a href="checklist.html">12-point pre-submit checklist</a>.</p>
 </section>
 
 <section id="help" class="wrap section">
@@ -60,12 +62,3 @@
       <p>No promise. The builder checks completeness and format. Validity, severity, duplicates and rewards are decided by the program's judges. A complete pack still needs a real bug.</p>
     </details>
     <details>
-      <summary>Does it write my proof of concept?</summary>
-      <p>No. It checks that runnable code, a run command, an output and an expected-vs-actual line are present, and it formats them. It cannot prove your exploit. Run it on a local fork only.</p>
-    </details>
-    <details>
-      <summary>Why these three platforms?</summary>
-      <p>Immunefi, Cantina and Cyfrin CodeHawks are the venues with active contests and public submission rules checked for this version. Code4rena closed on 3 December 2026, and Sherlock marks its contest format as deprecated.</p>
-    </details>
-    <details>
-      <summary>Do I need the paid review too?</summary>
