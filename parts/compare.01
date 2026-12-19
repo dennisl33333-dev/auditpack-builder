@@ -1,0 +1,58 @@
+  <div class="cards-3">
+    <article class="info-card">
+      <h3>Scope is pinned</h3>
+      <p>The asset name matches the scope list. The commit is the full 40-character hash. The file and line range point at the root cause.</p>
+    </article>
+    <article class="info-card">
+      <h3>Impact carries a number</h3>
+      <p>Who loses what, how much, in which token, at which block or price. The number matches the output of your PoC run.</p>
+    </article>
+    <article class="info-card">
+      <h3>Known issues are ruled out</h3>
+      <p>The README, acknowledged risks, linked audits and public issues are checked. The closest known issue is named, with the difference.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Which venue should you start with?</h2>
+  <p>Start with the venue whose program lists the clearest in-scope impact and whose rules you can read today. Immunefi pays bug bounties continuously and also runs audit competitions. Cantina and CodeHawks run time-boxed contests, so the deadline decides whether your PoC is ready. A complete report that arrives after the deadline earns nothing.</p>
+  <p>Code4rena closed on 3 December 2026, and Sherlock marks its contest format as deprecated. Templates that still point there can waste a weekend.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="index.html#builder">Build your pack free</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/audit-submission-pack-review" target="_blank" rel="noopener">$99 human review</a>
+  </div>
+  <p class="small muted guide-links">More guides: <a href="immunefi-report-template.html">Immunefi report template</a> · <a href="checklist.html">12-point pre-submit checklist</a></p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Audit Pack Builder</strong> by Ultiwrite. Not affiliated with Immunefi, Cantina or Cyfrin CodeHawks.</p>
+    <p class="small muted"><a href="index.html">Free builder</a> · <a href="compare.html">Compare formats</a> · <a href="immunefi-report-template.html">Immunefi template</a> · <a href="checklist.html">Checklist</a> · Formats checked 19 December 2026</p>
+  </div>
+</footer>
+<script>
+  window.UltiwriteAnalytics = {
+    posthogKey: 'phc_ykdFdcjK9V6jVSnBLwMDfyAzhk3Mm4VsUcn57hZ8r2RA',
+    posthogHost: 'https://us.i.posthog.com'
+  };
+</script>
+<script>
+(function () {
+  var t = window.UltiwriteAnalytics;
+  if (!t || !t.posthogKey || !t.posthogHost) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://us-assets.i.posthog.com/static/array.js';
+  s.onload = function () {
+    try {
+      window.posthog.init(t.posthogKey, { api_host: t.posthogHost, ui_host: 'https://us.posthog.com', capture_pageview: true, person_profiles: 'identified_only' });
+    } catch (e) {}
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
