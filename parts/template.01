@@ -1,4 +1,5 @@
-    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/audit-submission-pack-review" target="_blank" rel="noopener">$99 human review</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=immunefi-template&amp;utm_content=pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/audit-submission-pack-review?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=immunefi-template&amp;utm_content=review" target="_blank" rel="noopener">$99 human review</a>
   </div>
   <p class="small muted">More guides: <a href="compare.html">Compare the three formats</a> · <a href="checklist.html">12-point pre-submit checklist</a></p>
 </section>
@@ -30,6 +31,13 @@
   };
   document.head.appendChild(s);
 })();
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href*="gumroad.com"]') : null;
+  if (!a || !window.posthog || typeof window.posthog.capture !== 'function') return;
+  try { window.posthog.capture('cta_clicked', { page: 'immunefi-template', offer: new URL(a.href).pathname.replace('/l/', '') }); } catch (err) {}
+});
 </script>
 </body>
 </html>
