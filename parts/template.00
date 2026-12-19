@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immunefi bug report template: the 8 sections and what to write in each (December 2026)</title>
+<meta name="description" content="The Immunefi report template, section by section: title, Brief/Intro, Vulnerability Details, Impact, Risk Breakdown, Recommendation, References and Proof of Concept. Checked 19 December 2026.">
+<link rel="canonical" href="https://auditpack-builder.vercel.app/immunefi-report-template.html">
+<meta property="og:title" content="Immunefi bug report template: the 8 sections explained">
+<meta property="og:description" content="What a triager expects in each Immunefi report section, and the mistakes that get reports closed. Checked 19 December 2026.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPjxwYXRoIGQ9Ik0xMCAyMGw0LTVsMyAzbDUtN3YxMEgxMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M10 20l4-5 3 3 5-7v10H10z" fill="#fff"/></svg>
+      Audit Pack Builder
+    </a>
+    <nav aria-label="Site">
+      <a href="index.html#builder">Builder</a>
+      <a href="compare.html">Compare formats</a>
+      <a href="immunefi-report-template.html">Immunefi template</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="index.html#help">Paid help</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap section">
+  <p class="eyebrow">Template guide · checked 19 December 2026</p>
+  <h1>The Immunefi report template, section by section.</h1>
+  <p class="lede">These eight sections come from Immunefi's guide <a href="https://immunefi.com/blog/security-guides/how-to-submit-bug-reports-that-get-paid/" target="_blank" rel="noopener">How to Submit Bug Reports That Get Paid</a>. Here is what a triager expects in each one, and the mistake that gets reports closed. Always read the live program page and the <a href="https://immunefi.com/rules/" target="_blank" rel="noopener">Immunefi rules</a> before you submit.</p>
+</section>
+
+<section class="wrap section">
+  <div class="cards-3">
+    <article class="info-card">
+      <h3>1. Title</h3>
+      <p>Name the vulnerability class, the function and the consequence in one sentence. Good: Reentrancy in withdraw lets an attacker drain all ETH from ExampleVault. Bad: Critical bug in withdraw.</p>
+    </article>
+    <article class="info-card">
+      <h3>2. Brief/Intro</h3>
+      <p>One short paragraph: what is broken, where it lives, what an attacker does, and who loses what. The triager decides here whether to keep reading.</p>
+    </article>
+    <article class="info-card">
+      <h3>3. Vulnerability Details</h3>
+      <p>The root cause, the smallest code excerpt in a fenced code block, and why the existing checks do not stop the attack. Do not leave the explanation to an external link. Content outside the report may not be read.</p>
+    </article>
+    <article class="info-card">
+      <h3>4. Impact</h3>
+      <p>Who loses what and how much, with the number your PoC measures. Quote one impact word for word from the program's Impacts in Scope list. Selecting an impact that does not apply is prohibited under the Immunefi rules.</p>
+    </article>
+    <article class="info-card">
+      <h3>5. Risk Breakdown</h3>
+      <p>Capital needed, preconditions and how each is reached, privileges required, and the program's downgrade clauses. Answer the severity argument before the triager makes it.</p>
+    </article>
+    <article class="info-card">
+      <h3>6. Recommendation</h3>
+      <p>The fix, in the file and function it belongs to. A short diff fits well here. Set state before the external call, or add the guard the code is missing.</p>
+    </article>
+    <article class="info-card">
+      <h3>7. References</h3>
+      <p>Links to the docs, audits or prior work you relied on. Optional, but it shows the check was done.</p>
+    </article>
+    <article class="info-card">
+      <h3>8. Proof of Concept</h3>
+      <p>Runnable code, the exact run command, the output you got, and a line that sets output against expected. A list of steps is not a PoC. Run it on a local fork only: running against mainnet or a public testnet is grounds for a permanent ban.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Before you submit</h2>
+  <p>Pin the full 40-character commit the deployed code was built from. Name the asset exactly as the program lists it, with its URL or address. Name the file and line range. Check the known issues: the README, acknowledged risks, linked audits and public issues. Name the closest known issue and say why this finding differs.</p>
+  <p>Audit competitions on Immunefi and some bounties charge a fee for each report. A complete draft costs nothing to check first.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="index.html#builder">Build your Immunefi report free</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
