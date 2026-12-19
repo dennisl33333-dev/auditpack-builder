@@ -1,0 +1,51 @@
+    "At fork block 21,000,000, ExampleVault holds 43.00 ETH: 42.00 ETH from three depositors (15.00, 14.00 and 13.00 ETH) and the attacker's 1.00 ETH deposit. After the attack the attacker holds 43.00 ETH, a profit of 42.00 ETH, and the three depositors lose their full deposits. At $2,000 per ETH that is about $84,000 in direct loss. The PoC output below measures the 42.00 ETH profit.",
+  impactCategory:
+    "Direct theft of any user funds, whether at-rest or in-motion, other than unclaimed yield (example wording — quote your program's own row)",
+  riskBreakdown:
+    "- Difficulty: one transaction, no flash loan and no special capital beyond a 1.00 ETH deposit.\n- Preconditions: ExampleVault holds ETH from at least one other depositor, which it does on the fork.\n- Privileges or user interaction: none. Any address can deposit and withdraw.\n- Downgrade clauses checked: none apply. The loss is direct theft of other users' funds, not a temporary freeze or dust amount.",
+  likelihoodText:
+    'Likelihood: High. Any address can call `withdraw`, and the attacker only needs a 1.00 ETH deposit and a receive hook. No admin action, oracle condition or timing constraint is needed. The fork state already holds 42.00 ETH from three depositors, so every precondition is met at the fork block.',
+  pocFile: 'test/ExampleVault.t.sol',
+  pocRequirements: 'Foundry (`forge test`). The test forks the network at block 21,000,000 with RPC_URL and calls the deployed ExampleVault.',
+  pocCommand: 'forge test --match-test testReentrancyDrainsVault -vvv',
+  pocCode: SAMPLE_POC_CODE,
+  pocOutput:
+    '[PASS] testReentrancyDrainsVault() (gas: 184512)\nLogs:\n  vault ETH before: 43.000000000000000000\n  attacker ETH after: 43.000000000000000000\nSuite result: ok. 1 passed; 0 failed; 0 skipped',
+  pocExpected:
+    'Expected: the vault keeps the 42.00 ETH of the three depositors and a second withdraw in the same transaction reverts. Actual: the attacker receives 43.00 ETH (the 42.00 ETH from the three depositors plus its own 1.00 ETH), and the vault balance at the end of the test is 0.',
+  recommendation:
+    'Follow checks-effects-interactions: set `balance[msg.sender] = 0` before the external call, and add a reentrancy guard for defence in depth.\n\n```diff\n function withdraw() external {\n     uint256 amount = balance[msg.sender];\n+    balance[msg.sender] = 0;\n     (bool ok, ) = msg.sender.call{value: amount}("");\n     require(ok, "ETH transfer failed");\n-    balance[msg.sender] = 0;\n }\n```',
+  references:
+    '- Solidity docs, "Reentrancy": https://docs.soliditylang.org/en/latest/security-considerations.html#reentrancy\n- SWC-107, Reentrancy: https://swcregistry.io/docs/SWC-107\n- ExampleVault repository, `src/ExampleVault.sol` at commit `3f2a9c1` (fictional sample)',
+  toolsUsed: 'Foundry (`forge test`), Slither and manual review.',
+  limitations:
+    '- Not claimed: no loss beyond the ETH that ExampleVault holds at fork block 21,000,000, and nothing about other vaults or other deployments.\n- Mocked or assumed: nothing is mocked. The test calls the deployed ExampleVault at `0x2222…2222` on a local fork.\n- Stops working when: a reentrancy guard is added, or the balance is zeroed before the external call.',
+  knownIssuesNote:
+    'Checked on 19 December 2026. The known issues list has one rounding item in share price (unrelated to `withdraw`) and one acknowledged risk about admin upgrades. No linked audit mentions `withdraw` or reentrancy. Searched issues and pull requests for "reentrancy" and "withdraw": no match.',
+  knownIssuesChecked: true,
+  localForkChecked: true,
+};
+
+export function sampleState(platform = 'immunefi') {
+  const base = emptyState(platform);
+  const s = { ...base, ...SAMPLE, platform };
+  if (platform === 'immunefi') {
+    s.programName = 'Example Protocol Bug Bounty (fictional sample)';
+    s.severity = 'High';
+  } else if (platform === 'cantina') {
+    s.programName = 'Example Protocol Audit Competition (fictional sample)';
+    s.severity = 'High';
+    s.likelihood = 'High';
+    s.impactLevel = 'High';
+  } else {
+    s.programName = 'Example Protocol CodeHawks Contest (fictional sample)';
+    s.severity = 'High';
+    s.likelihood = '';
+    s.impactLevel = '';
+    s.impactCategory = '';
+    s.riskBreakdown = '';
+    s.likelihoodText = '';
+    s.attackPath = '';
+  }
+  return s;
+}
