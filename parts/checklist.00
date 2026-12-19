@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit submission checklist: 12 checks before you send a finding (Immunefi, Cantina, CodeHawks)</title>
+<meta name="description" content="A 12-point pre-submit checklist for Immunefi, Cantina and Cyfrin CodeHawks audit findings: scope, title, impact, severity, PoC, known issues and hygiene. Free checklist, checked 19 December 2026.">
+<link rel="canonical" href="https://auditpack-builder.vercel.app/checklist.html">
+<meta property="og:title" content="Audit submission checklist: 12 checks before you send a finding">
+<meta property="og:description" content="Scope, impact, severity, PoC, known issues and hygiene checks for Immunefi, Cantina and CodeHawks submissions.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPjxwYXRoIGQ9Ik0xMCAyMGw0LTVsMyAzbDUtN3YxMEgxMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=">
+<link rel="stylesheet" href="styles.css">
+<style>
+ol.checks12{padding-left:1.3em;max-width:76ch}
+ol.checks12 li{margin-bottom:.65em}
+ol.checks12 strong{color:var(--ink)}
+</style>
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M10 20l4-5 3 3 5-7v10H10z" fill="#fff"/></svg>
+      Audit Pack Builder
+    </a>
+    <nav aria-label="Site">
+      <a href="index.html#builder">Builder</a>
+      <a href="compare.html">Compare formats</a>
+      <a href="immunefi-report-template.html">Immunefi template</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="index.html#help">Paid help</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap section">
+  <p class="eyebrow">Free checklist · checked 19 December 2026</p>
+  <h1>12 checks before you send an audit finding.</h1>
+  <p class="lede">Run this quick check on every finding you send to Immunefi, Cantina or Cyfrin CodeHawks. The free <a href="index.html#builder">Audit Pack Builder</a> runs these checks and more on your draft, platform by platform, and formats the report in the venue's own section order.</p>
+
+  <ol class="checks12">
+    <li><strong>Scope is pinned.</strong> The asset name matches the scope list exactly, the asset URL or address is included, the commit is the full 40-character hash, and the file and line range point at the root cause.</li>
+    <li><strong>The title says what happens.</strong> Name the mechanism, the function and the consequence in one sentence. Keep it under 250 characters on CodeHawks.</li>
+    <li><strong>The summary stands alone.</strong> Two or three sentences on what is broken and what it leads to. A triager should understand the finding without reading further.</li>
+    <li><strong>The details show the root cause.</strong> Quote the smallest code block that proves the bug, then explain why the existing checks do not stop the attack. Do not leave the explanation to an external link.</li>
+    <li><strong>The impact carries a number.</strong> Say who loses what, how much, in which token, at which block or price. The number must match what your PoC measures.</li>
+    <li><strong>The severity is defended.</strong> On Immunefi, quote one impact from the program's Impacts in Scope list word for word; selecting an impact that does not apply is prohibited. On Cantina, check your claim against the likelihood × impact matrix. On CodeHawks, High and Medium findings go in individually.</li>
+    <li><strong>The PoC is code.</strong> A Foundry, Hardhat or script test, not a list of steps or a screenshot. Include the exact command that runs it.</li>
+    <li><strong>The output is pasted.</strong> Show the run log and state expected vs actual. On Immunefi, paste a PoC: a report without a working PoC is incomplete.</li>
+    <li><strong>The PoC ran locally only.</strong> Use a local fork or the contest repository. Running against mainnet or a public testnet is grounds for a permanent ban on Immunefi.</li>
+    <li><strong>Known issues are checked and named.</strong> Read the README, acknowledged risks, linked audits and public issues. Name the closest known issue and why this finding differs.</li>
+    <li><strong>The fix is suggested.</strong> A recommendation in the file and function it belongs to. List the tools you used on CodeHawks; add references if you relied on them.</li>
+    <li><strong>Hygiene.</strong> No TODO, TBD or [insert] placeholders. No hypothetical or future-code claims. Re-read the live program or contest page on submit day; its rules win.</li>
+  </ol>
+
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="index.html#builder">Run the free readiness check</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
+  </div>
+  <p class="small muted">The $12 pack adds the full 25-point checklist, platform templates, worked good and bad examples, a severity worksheet and answers to 12 triage objections. More guides: <a href="compare.html">Compare the three formats</a> · <a href="immunefi-report-template.html">Immunefi report template</a></p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
