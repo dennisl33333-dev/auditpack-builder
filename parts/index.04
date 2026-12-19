@@ -1,3 +1,12 @@
+      <summary>Does it write my proof of concept?</summary>
+      <p>No. It checks that runnable code, a run command, an output and an expected-vs-actual line are present, and it formats them. It cannot prove your exploit. Run it on a local fork only.</p>
+    </details>
+    <details>
+      <summary>Why these three platforms?</summary>
+      <p>Immunefi, Cantina and Cyfrin CodeHawks are the venues with active contests and public submission rules checked for this version. Code4rena closed on 3 December 2026, and Sherlock marks its contest format as deprecated.</p>
+    </details>
+    <details>
+      <summary>Do I need the paid review too?</summary>
       <p>Only if you want a human read against the program's rules. The builder checks presence and shape. The $99 review reads scope, impact, severity and PoC as a triager would, and sends a written must-fix list in 48 hours.</p>
     </details>
   </div>
