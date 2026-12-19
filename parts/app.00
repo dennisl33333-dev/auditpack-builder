@@ -39,37 +39,10 @@ const clearBtn = $('clear-form');
 let startedTracked = false;
 let saveTimer = null;
 
-// ---------- analytics (anonymous counts only) ----------
-let analyticsReady = false;
-function loadAnalytics() {
-  const cfg = window.UltiwriteAnalytics;
-  if (!cfg || !cfg.posthogKey || !cfg.posthogHost) return;
-  try {
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://us-assets.i.posthog.com/static/array.js';
-    s.onload = () => {
-      try {
-        window.posthog.init(cfg.posthogKey, {
-          api_host: cfg.posthogHost,
-          ui_host: 'https://us.posthog.com',
-          capture_pageview: true,
-          person_profiles: 'identified_only',
-        });
-        analyticsReady = true;
-      } catch (err) {
-        analyticsReady = false;
-      }
-    };
-    document.head.appendChild(s);
-  } catch (err) {
-    analyticsReady = false;
-  }
-}
+// ---------- analytics (anonymous counts only; PostHog loads in guide.js) ----------
 function track(event, props) {
   try {
-    if (!analyticsReady || !window.posthog) return;
-    window.posthog.capture(event, props || {});
+    if (typeof window.UltiwriteTrack === 'function') window.UltiwriteTrack(event, props || {});
   } catch (err) {
     /* analytics never blocks the tool */
   }
