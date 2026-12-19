@@ -11,12 +11,7 @@
   </div>
 </footer>
 
-<script>
-  window.UltiwriteAnalytics = {
-    posthogKey: 'phc_ykdFdcjK9V6jVSnBLwMDfyAzhk3Mm4VsUcn57hZ8r2RA',
-    posthogHost: 'https://us.i.posthog.com'
-  };
-</script>
+<script src="guide.js" defer></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
