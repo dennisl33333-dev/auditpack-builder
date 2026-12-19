@@ -1,14 +1,14 @@
     <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=immunefi-template&amp;utm_content=pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
     <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/audit-submission-pack-review?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=immunefi-template&amp;utm_content=review" target="_blank" rel="noopener">$99 human review</a>
   </div>
-  <p class="small muted">More guides: <a href="compare.html">Compare the three formats</a> · <a href="checklist.html">12-point pre-submit checklist</a></p>
+  <p class="small muted">More guides: <a href="compare.html">Compare the three formats</a> · <a href="cantina-finding-template.html">Cantina finding template</a> · <a href="codehawks-report-template.html">CodeHawks report template</a> · <a href="checklist.html">12-point pre-submit checklist</a></p>
 </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p><strong>Audit Pack Builder</strong> by Ultiwrite. Not affiliated with Immunefi, Cantina or Cyfrin CodeHawks.</p>
-    <p class="small muted"><a href="index.html">Free builder</a> · <a href="compare.html">Compare formats</a> · <a href="immunefi-report-template.html">Immunefi template</a> · <a href="checklist.html">Checklist</a> · Formats checked 19 December 2026</p>
+    <p class="small muted"><a href="index.html">Free builder</a> · <a href="compare.html">Compare formats</a> · <a href="immunefi-report-template.html">Immunefi template</a> · <a href="cantina-finding-template.html">Cantina template</a> · <a href="codehawks-report-template.html">CodeHawks template</a> · <a href="checklist.html">Checklist</a> · Formats checked 19 December 2026</p>
   </div>
 </footer>
 <script src="guide.js" defer></script>
