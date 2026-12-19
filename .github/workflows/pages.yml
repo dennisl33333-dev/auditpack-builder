@@ -23,6 +23,9 @@ jobs:
         run: |
           mkdir -p _site
           cat parts/index.* > _site/index.html
+          cat parts/compare.* > _site/compare.html
+          cat parts/template.* > _site/immunefi-report-template.html
+          cat parts/checklist.* > _site/checklist.html
           cat parts/app.* > _site/app.js
           cat parts/engine.* > _site/engine.js
           cp styles.css robots.txt sitemap.xml _site/
