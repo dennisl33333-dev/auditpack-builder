@@ -46,7 +46,7 @@
     if (required) {
       add('block', 'poc-missing',
         p === 'cantina'
-          ? 'Cantina requires a coded PoC for High and Medium findings before the competition ends (exceptions: reputation 80 or above, missing functions, or the competition page says otherwise).'
+          ? 'Cantina requires a coded PoC for High and Medium findings before the competition ends (exceptions: reputation above 80, missing functions, or the competition page says otherwise).'
           : 'Paste a runnable PoC. Immunefi treats a report without a working PoC as incomplete, and a list of steps is not a PoC.');
     } else if (p === 'codehawks' && ['High', 'Medium'].includes(s.severity)) {
       add('warn', 'poc-missing', 'A coded PoC is highly recommended on CodeHawks. Submissions that lack sufficient proof risk invalidation.');
