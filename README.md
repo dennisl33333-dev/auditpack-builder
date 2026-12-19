@@ -42,9 +42,9 @@ The site is static and served from `/` on GitHub Pages. A GitHub Actions workflo
 | `engine.js` | `parts/engine.*` |
 | `styles.css` | `parts/styles.*` |
 
-`guide.js`, `robots.txt`, `sitemap.xml` and the IndexNow key file are copied as-is. To change a page, edit the part file that holds the text. Each part must concatenate cleanly with the next one with no separator.
+`guide.js`, `robots.txt`, `sitemap.xml` and the IndexNow key file are copied as-is. Parts are generated, never hand-edited: the site sources live in the maker's workspace, where `node scripts/build-guides.mjs` rebuilds the three guide pages from shared header/footer partials and body files, and `node scripts/split-parts.mjs` writes `parts/*` and `manifest.sha256`. Each part must concatenate with the next one with no separator. If part files are updated in this repo, regenerate `manifest.sha256` in the same change.
 
-**Stale-part guard.** `manifest.sha256` lists the SHA-256 of every deployed file. The workflow runs `sha256sum -c ../manifest.sha256` in `_site` after assembly; a missing or stale part fails the build before deploy. The same hash list and the parts are generated from the site files in the maker's workspace (`node scripts/build-guides.mjs` for the guides, `node scripts/split-parts.mjs` for parts and manifest). `node --test test/*.test.mjs` there checks that every `dist/parts/<name>.*` group concatenates byte for byte to the matching site file, that `manifest.sha256` matches those files, and that each guide page is built from the shared header/footer partials and body file. A guide page is never hand-edited.
+**Stale-part guard.** `manifest.sha256` lists the SHA-256 of every deployed file. The workflow runs `sha256sum -c ../manifest.sha256` in `_site` after assembly; a missing or stale part fails the build before deploy. In the workspace, `node --test test/*.test.mjs` checks that every `dist/parts/<name>.*` group concatenates byte for byte to the matching site file, that `manifest.sha256` matches those files, and that each guide page equals the output of the shared partials and body file.
 
 The Vercel project `auditpack-builder` serves `https://auditpack-builder.vercel.app/` by rewriting every path to GitHub Pages. It holds only `vercel.json` and `probe.txt` — do not add an `index.html` there, because a local file wins over a rewrite.
 
