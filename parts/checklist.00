@@ -57,11 +57,6 @@ ol.checks12 strong{color:var(--ink)}
 
   <div class="hero-cta">
     <a class="btn btn-primary" href="index.html#builder">Run the free readiness check</a>
-    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=checklist&amp;utm_content=pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/audit-submission-pack-review?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=checklist&amp;utm_content=review" target="_blank" rel="noopener">$99 human review</a>
   </div>
-  <p class="small muted">The $12 pack adds the full 25-point checklist, platform templates, worked good and bad examples, a severity worksheet and answers to 12 triage objections. More guides: <a href="compare.html">Compare the three formats</a> · <a href="immunefi-report-template.html">Immunefi report template</a></p>
-</section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-inner">

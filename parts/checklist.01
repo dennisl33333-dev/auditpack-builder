@@ -1,3 +1,9 @@
+  <p class="small muted">The $12 pack adds the full 25-point checklist, platform templates, worked good and bad examples, a severity worksheet and answers to 12 triage objections. More guides: <a href="compare.html">Compare the three formats</a> · <a href="immunefi-report-template.html">Immunefi report template</a></p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
     <p><strong>Audit Pack Builder</strong> by Ultiwrite. Not affiliated with Immunefi, Cantina or Cyfrin CodeHawks.</p>
     <p class="small muted"><a href="index.html">Free builder</a> · <a href="compare.html">Compare formats</a> · <a href="immunefi-report-template.html">Immunefi template</a> · <a href="checklist.html">Checklist</a> · Formats checked 19 December 2026</p>
   </div>
@@ -22,6 +28,13 @@
   };
   document.head.appendChild(s);
 })();
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href*="gumroad.com"]') : null;
+  if (!a || !window.posthog || typeof window.posthog.capture !== 'function') return;
+  try { window.posthog.capture('cta_clicked', { page: 'checklist', offer: new URL(a.href).pathname.replace('/l/', '') }); } catch (err) {}
+});
 </script>
 </body>
 </html>
