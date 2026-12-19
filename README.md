@@ -15,10 +15,12 @@ Free web tool that turns one audit finding into a triage-ready submission pack f
 ## Free guides on the site
 
 - [Compare the three formats](https://auditpack-builder.vercel.app/compare.html)
-- [Immunefi report template, section by section](https://auditpack-builder.vercel.app/immunefi-report-template.html)
+- [Immunefi report template](https://auditpack-builder.vercel.app/immunefi-report-template.html)
+- [Cantina finding template](https://auditpack-builder.vercel.app/cantina-finding-template.html)
+- [CodeHawks report template](https://auditpack-builder.vercel.app/codehawks-report-template.html)
 - [12-point pre-submit checklist](https://auditpack-builder.vercel.app/checklist.html)
 
-The three guides share one stylesheet (`styles.css`) and one script (`guide.js`: PostHog pageviews plus a `cta_clicked` event for Gumroad links; the page name comes from `<html data-page="...">`).
+All five guides share one stylesheet (`styles.css`) and one analytics script (`guide.js`). The home page loads the same `guide.js`: it loads PostHog once (anonymous events only) and exposes `window.UltiwriteTrack`, which `app.js` uses for the builder events (`builder_started`, `sample_loaded`, `pack_copied`, `upsell_clicked` and others). On guide pages `guide.js` sends `cta_clicked` for Gumroad links; the page name comes from `<html data-page="...">`.
 
 ## Paid help from Ultiwrite (optional)
 
@@ -37,12 +39,14 @@ The site is static and served from `/` on GitHub Pages. A GitHub Actions workflo
 | `index.html` | `parts/index.*` |
 | `compare.html` | `parts/compare.*` |
 | `immunefi-report-template.html` | `parts/template.*` |
+| `cantina-finding-template.html` | `parts/cantina.*` |
+| `codehawks-report-template.html` | `parts/codehawks.*` |
 | `checklist.html` | `parts/checklist.*` |
 | `app.js` | `parts/app.*` |
 | `engine.js` | `parts/engine.*` |
 | `styles.css` | `parts/styles.*` |
 
-`guide.js`, `robots.txt`, `sitemap.xml` and the IndexNow key file are copied as-is. Parts are generated, never hand-edited: the site sources live in the maker's workspace, where `node scripts/build-guides.mjs` rebuilds the three guide pages from shared header/footer partials and body files, and `node scripts/split-parts.mjs` writes `parts/*` and `manifest.sha256`. Each part must concatenate with the next one with no separator. If part files are updated in this repo, regenerate `manifest.sha256` in the same change.
+`guide.js`, `robots.txt`, `sitemap.xml` and the IndexNow key file are copied as-is. Parts are generated, never hand-edited: the site sources live in the maker's workspace, where `node scripts/build-guides.mjs` rebuilds the five guide pages from shared header/footer partials and body files, and `node scripts/split-parts.mjs` writes `parts/*` and `manifest.sha256`. Each part must concatenate with the next one with no separator. If part files are updated in this repo, regenerate `manifest.sha256` in the same change.
 
 **Stale-part guard.** `manifest.sha256` lists the SHA-256 of every deployed file. The workflow runs `sha256sum -c ../manifest.sha256` in `_site` after assembly; a missing or stale part fails the build before deploy. In the workspace, `node --test test/*.test.mjs` checks that every `dist/parts/<name>.*` group concatenates byte for byte to the matching site file, that `manifest.sha256` matches those files, and that each guide page equals the output of the shared partials and body file.
 
