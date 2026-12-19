@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-page="codehawks-template">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeHawks report template: the 5 sections and what to write in each (December 2026)</title>
+<meta name="description" content="The Cyfrin CodeHawks report template, section by section: Summary, Vulnerability Details, Impact, Tools Used and Recommended Mitigation, with the 250-character title limit and severity rules. Checked 19 December 2026.">
+<link rel="canonical" href="https://auditpack-builder.vercel.app/codehawks-report-template.html">
+<meta property="og:title" content="CodeHawks report template: the 5 sections explained">
+<meta property="og:description" content="What to write in each CodeHawks report section, the 250-character title limit and the PoC rule. Checked 19 December 2026.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPjxwYXRoIGQ9Ik0xMCAyMGw0LTVsMyAzbDUtN3YxMEgxMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M10 20l4-5 3 3 5-7v10H10z" fill="#fff"/></svg>
+      Audit Pack Builder
+    </a>
+    <nav aria-label="Site">
+      <a href="index.html#builder">Builder</a>
+      <a href="compare.html">Compare formats</a>
+      <a href="immunefi-report-template.html">Immunefi template</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="index.html#help">Paid help</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap section">
+  <p class="eyebrow">Template guide · checked 19 December 2026</p>
+  <h1>The CodeHawks report template, section by section.</h1>
+  <p class="lede">These five sections come from the Cyfrin CodeHawks guide How to Present Your Findings. Here is what to write in each one, and the rule that gets a finding closed. CodeHawks contests are time-boxed, so read the live contest page before you submit. Its rules win over this page.</p>
+</section>
+
+<section class="wrap section">
+  <div class="cards-3">
+    <article class="info-card">
+      <h3>1. Summary</h3>
+      <p>A brief overview of the vulnerability: what is broken and what it leads to, in two or three sentences. Keep the title under 250 characters.</p>
+    </article>
+    <article class="info-card">
+      <h3>2. Vulnerability Details</h3>
+      <p>The root cause, the smallest code excerpt in a fenced code block, and why the existing checks do not stop the attack. Name the file and line range. Do not leave the explanation to an external link, and do not describe hypothetical or future code.</p>
+    </article>
+    <article class="info-card">
+      <h3>3. Impact</h3>
+      <p>Who loses what and how much, with the number your PoC measures. State the severity: High, Medium or Low. High and Medium findings are submitted individually. Low findings are compiled. Gas, QA and informational findings are not accepted.</p>
+    </article>
+    <article class="info-card">
+      <h3>4. Tools Used</h3>
+      <p>List the tools you used, such as Foundry or Hardhat. Add references if you relied on docs, audits or prior work.</p>
+    </article>
+    <article class="info-card">
+      <h3>5. Recommended Mitigation</h3>
+      <p>The fix, in the file and function it belongs to. A short diff fits well here: set state before the external call, or add the guard the code is missing.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Title and proof of concept</h2>
+  <p>The title must be under 250 characters. Name the mechanism, the function and the consequence in one sentence. The free builder counts the characters and blocks a longer title for CodeHawks.</p>
+  <p>A coded PoC is highly recommended. Submissions that lack sufficient proof risk invalidation. Run the test on a local fork or the contest repository, give the exact run command, and paste the output with expected vs actual.</p>
+</section>
+
+<section class="wrap section">
+  <h2>Before you submit</h2>
+  <p>Pin the full 40-character commit. CodeHawks pins the contest commit, so check that your finding is against that code. Name the file and line range. Check the known issues: the README, acknowledged risks, linked audits and public issues. Name the closest known issue and say why this finding differs.</p>
+  <p>Submit High and Medium findings one by one. Compile Low findings into one report. Leave out gas, QA and informational notes. Re-read the contest page on submit day, because each contest adds its own rules.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="index.html#builder">Build your CodeHawks report free</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=codehawks-template&amp;utm_content=pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
+    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/audit-submission-pack-review?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=codehawks-template&amp;utm_content=review" target="_blank" rel="noopener">$99 human review</a>
+  </div>
