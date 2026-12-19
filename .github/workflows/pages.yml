@@ -28,7 +28,10 @@ jobs:
           cat parts/checklist.* > _site/checklist.html
           cat parts/app.* > _site/app.js
           cat parts/engine.* > _site/engine.js
-          cp styles.css robots.txt sitemap.xml 1c132a0495f82b9d309c7cb29e6a98c7.txt _site/
+          cat parts/styles.* > _site/styles.css
+          cp guide.js robots.txt sitemap.xml 1c132a0495f82b9d309c7cb29e6a98c7.txt _site/
+      - name: Check assembled site against manifest
+        run: cd _site && sha256sum -c ../manifest.sha256
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
