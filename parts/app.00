@@ -1,0 +1,177 @@
+import {
+  PLATFORMS,
+  TEXT_FIELDS,
+  emptyState,
+  normalizeState,
+  buildReport,
+  checkPack,
+  sampleState,
+  slugify,
+} from './engine.js';
+
+const STORAGE_KEY = 'ultiwrite.auditpack.v1';
+const $ = (id) => document.getElementById(id);
+
+const inputs = {};
+for (const key of TEXT_FIELDS) inputs[key] = $(key);
+const platformRadios = Array.from(document.querySelectorAll('input[name="platform"]'));
+const severitySel = $('severity');
+const likelihoodSel = $('likelihood');
+const impactLevelSel = $('impactLevel');
+const knownIssuesChecked = $('knownIssuesChecked');
+const localForkChecked = $('localForkChecked');
+const summaryLabel = $('summary-label');
+const summaryHint = $('summary-hint');
+const detailsLabel = $('details-label');
+const titleCount = $('title-count');
+const titleLimitNote = $('title-limit-note');
+const checksEl = $('checks');
+const previewEl = $('report-preview');
+const resultTitle = $('result-title');
+const resultSub = $('result-sub');
+const badge = $('status-badge');
+const copyBtn = $('copy-markdown');
+const downloadBtn = $('download-markdown');
+const sampleBtn = $('load-sample');
+const heroSampleBtn = $('hero-sample');
+const clearBtn = $('clear-form');
+
+let startedTracked = false;
+let saveTimer = null;
+
+// ---------- analytics (anonymous counts only) ----------
+let analyticsReady = false;
+function loadAnalytics() {
+  const cfg = window.UltiwriteAnalytics;
+  if (!cfg || !cfg.posthogKey || !cfg.posthogHost) return;
+  try {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = () => {
+      try {
+        window.posthog.init(cfg.posthogKey, {
+          api_host: cfg.posthogHost,
+          ui_host: 'https://us.posthog.com',
+          capture_pageview: true,
+          person_profiles: 'identified_only',
+        });
+        analyticsReady = true;
+      } catch (err) {
+        analyticsReady = false;
+      }
+    };
+    document.head.appendChild(s);
+  } catch (err) {
+    analyticsReady = false;
+  }
+}
+function track(event, props) {
+  try {
+    if (!analyticsReady || !window.posthog) return;
+    window.posthog.capture(event, props || {});
+  } catch (err) {
+    /* analytics never blocks the tool */
+  }
+}
+
+// ---------- state <-> DOM ----------
+function readState() {
+  const s = {
+    platform: platformRadios.find((r) => r.checked)?.value || 'immunefi',
+    severity: severitySel.value,
+    likelihood: likelihoodSel.value,
+    impactLevel: impactLevelSel.value,
+    knownIssuesChecked: knownIssuesChecked.checked,
+    localForkChecked: localForkChecked.checked,
+  };
+  for (const key of TEXT_FIELDS) s[key] = inputs[key].value;
+  return normalizeState(s);
+}
+
+function writeState(raw) {
+  const s = normalizeState(raw);
+  for (const r of platformRadios) r.checked = r.value === s.platform;
+  for (const key of TEXT_FIELDS) inputs[key].value = s[key];
+  likelihoodSel.value = s.likelihood;
+  impactLevelSel.value = s.impactLevel;
+  knownIssuesChecked.checked = s.knownIssuesChecked;
+  localForkChecked.checked = s.localForkChecked;
+  applyPlatform(s.platform, s.severity);
+}
+
+function applyPlatform(platform, wantedSeverity) {
+  const meta = PLATFORMS[platform];
+  for (const el of document.querySelectorAll('[data-platforms]')) {
+    const list = (el.getAttribute('data-platforms') || '').split(/\s+/);
+    el.hidden = !list.includes(platform);
+  }
+  summaryLabel.textContent = meta.summaryLabel;
+  detailsLabel.textContent = meta.detailsLabel;
+  summaryHint.textContent = platform === 'immunefi'
+    ? 'One short paragraph. The triager decides here whether to keep reading.'
+    : platform === 'cantina'
+      ? 'Two or three sentences: what is wrong and what it leads to.'
+      : 'A brief overview of the vulnerability.';
+  titleLimitNote.hidden = platform !== 'codehawks';
+  const options = meta.severityOptions;
+  severitySel.innerHTML = '';
+  for (const opt of options) {
+    const o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    severitySel.appendChild(o);
+  }
+  severitySel.value = options.includes(wantedSeverity) ? wantedSeverity : 'High';
+}
+
+function hasAnyContent(s) {
+  return TEXT_FIELDS.some((key) => String(s[key] || '').trim().length > 0) || s.knownIssuesChecked || s.localForkChecked;
+}
+
+function save(state) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (err) {
+    /* storage can be unavailable in private mode */
+  }
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return normalizeState(JSON.parse(raw));
+  } catch (err) {
+    /* ignore corrupt storage */
+  }
+  return null;
+}
+
+// ---------- render ----------
+const STATUS_COPY = {
+  empty: { label: 'Empty', cls: 'badge-empty', title: 'Start filling the form', sub: 'Or load the sample to see a finished pack.' },
+  blocked: { label: 'Not triage-ready', cls: 'badge-blocked' },
+  almost: { label: 'Almost ready', cls: 'badge-almost' },
+  ready: { label: 'Triage-ready', cls: 'badge-ready' },
+};
+
+function group(title, cls, items) {
+  if (!items.length) return null;
+  const wrap = document.createElement('div');
+  wrap.className = `check-group ${cls}`;
+  const h = document.createElement('h3');
+  h.textContent = title;
+  const ul = document.createElement('ul');
+  ul.className = 'check-list';
+  for (const item of items) {
+    const li = document.createElement('li');
+    li.textContent = item.text;
+    ul.appendChild(li);
+  }
+  wrap.appendChild(h);
+  wrap.appendChild(ul);
+  return wrap;
+}
+
+function renderChecks(checks) {
+  checksEl.innerHTML = '';

@@ -1,0 +1,22 @@
+      <p>Only if you want a human read against the program's rules. The builder checks presence and shape. The $99 review reads scope, impact, severity and PoC as a triager would, and sends a written must-fix list in 48 hours.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Audit Pack Builder</strong> by Ultiwrite. Not affiliated with Immunefi, Cantina or Cyfrin CodeHawks.</p>
+    <p class="small muted">Formats checked 19 December 2026 · v1.0.0 · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+  window.UltiwriteAnalytics = {
+    posthogKey: 'phc_ykdFdcjK9V6jVSnBLwMDfyAzhk3Mm4VsUcn57hZ8r2RA',
+    posthogHost: 'https://us.i.posthog.com'
+  };
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
