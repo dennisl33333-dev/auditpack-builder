@@ -1,3 +1,5 @@
+        <div class="field">
+          <label for="pocCommand">Run command</label>
           <input type="text" id="pocCommand" placeholder="forge test --match-test testReentrancyDrainsVault -vvv" spellcheck="false">
         </div>
         <div class="field">
@@ -102,5 +104,3 @@
 </section>
 
 <section id="sources" class="wrap section">
-  <p class="eyebrow">Format sources</p>
-  <h2>Where each structure comes from, checked 19 December 2026.</h2>
