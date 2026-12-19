@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Pack Builder — free triage-ready checker for Immunefi, Cantina and CodeHawks reports</title>
+<meta name="description" content="Fill one form. Get your finding in the platform's own structure plus a readiness check: scope pinned, impact quantified, severity matrix, runnable PoC, known issues. Free. Runs in your browser, nothing is uploaded.">
+<meta property="og:title" content="Audit Pack Builder — build a triage-ready audit submission">
+<meta property="og:description" content="Immunefi, Cantina and CodeHawks report structure plus a pre-submit readiness check. Free, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPjxwYXRoIGQ9Ik0xMCAyMGw0LTVsMyAzbDUtN3YxMEgxMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Audit Pack Builder",
+  "url": "https://auditpack-builder.vercel.app/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free report builder and pre-submit readiness check for Immunefi, Cantina and CodeHawks audit submissions. Runs in your browser.",
+  "publisher": { "@type": "Organization", "name": "Ultiwrite" }
+}
+</script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M10 20l4-5 3 3 5-7v10H10z" fill="#fff"/></svg>
+      Audit Pack Builder
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#builder">Builder</a>
+      <a href="#checks">What it checks</a>
+      <a href="#sources">Sources</a>
+      <a href="#help">Paid help</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <p class="eyebrow">Free tool · Immunefi · Cantina · CodeHawks · formats checked 19 December 2026</p>
+  <h1>Build a triage-ready audit pack before you submit.</h1>
+  <p class="lede">Write the finding once. Get it in the platform's own structure, plus a readiness check that names what a triager will ask for: the pinned commit, the quoted impact, the severity behind the matrix, the runnable PoC and the known-issues check. It runs in your browser. Nothing is uploaded.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#builder">Build a pack</a>
+    <button class="btn btn-quiet" type="button" id="hero-sample">Load the worked sample</button>
+  </div>
+  <ul class="hero-points">
+    <li>No account, no email</li>
+    <li>Report + readiness check free</li>
+    <li>Your draft stays in this browser</li>
+    <li>Not affiliated with the platforms</li>
+  </ul>
+</section>
+
+<main>
+<section id="builder" class="wrap section">
+  <div class="builder-head">
+    <div>
+      <h2>Build your pack</h2>
+      <p class="muted">Start from the sample to see a finished pack, then replace it with your finding. Drafts save in this browser only.</p>
+    </div>
+    <div class="builder-actions">
+      <button type="button" id="load-sample" class="btn btn-small btn-quiet">Load sample</button>
+      <button type="button" id="clear-form" class="btn btn-small btn-quiet">Clear</button>
+    </div>
+  </div>
+
+  <div class="builder-grid">
+    <form id="pack-form" novalidate autocomplete="off">
+
+      <fieldset class="card">
+        <legend><span>1</span> Platform and scope</legend>
+        <div class="platform-tabs" role="radiogroup" aria-label="Platform">
+          <label><input type="radio" name="platform" value="immunefi" checked><span>Immunefi<small>Bug bounty or audit competition</small></span></label>
+          <label><input type="radio" name="platform" value="cantina"><span>Cantina<small>Audit competition</small></span></label>
+          <label><input type="radio" name="platform" value="codehawks"><span>CodeHawks<small>Cyfrin contest</small></span></label>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="programName">Program or contest</label>
+            <input type="text" id="programName" placeholder="Example Protocol Bug Bounty">
+          </div>
+          <div class="field">
+            <label for="severity">Severity claimed</label>
+            <select id="severity">
+              <option value="Critical">Critical</option>
+              <option value="High" selected>High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="assetName">Asset name</label>
+            <input type="text" id="assetName" placeholder="ExampleVault">
+            <p class="hint">Exactly as the program lists it under Assets in Scope.</p>
+          </div>
+          <div class="field">
+            <label for="assetUrl">Asset URL or address</label>
+            <input type="text" id="assetUrl" placeholder="0x… or https://github.com/org/repo">
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="commit">Commit hash</label>

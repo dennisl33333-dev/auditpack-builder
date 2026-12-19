@@ -1,0 +1,96 @@
+            <input type="text" id="commit" placeholder="40 hex characters" spellcheck="false">
+            <p class="hint">The commit the deployed code was built from. CodeHawks pins it for you.</p>
+          </div>
+          <div class="field">
+            <label for="location">File and line range</label>
+            <input type="text" id="location" placeholder="src/Vault.sol lines 41–58, function `withdraw`">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span>2</span> Severity and impact selection</legend>
+        <div data-platforms="cantina">
+          <div class="two-col">
+            <div class="field">
+              <label for="likelihood">Likelihood</label>
+              <select id="likelihood">
+                <option value="">Choose…</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="impactLevel">Impact level</label>
+              <select id="impactLevel">
+                <option value="">Choose…</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint">Cantina judges severity as impact × likelihood. The builder compares your choice with the published matrix.</p>
+        </div>
+        <div data-platforms="immunefi">
+          <div class="field">
+            <label for="impactCategory">Impact selected from the program's list <span class="opt">quote it</span></label>
+            <input type="text" id="impactCategory" placeholder="Paste the exact row from Impacts in Scope">
+            <p class="hint">Selecting an impact that does not apply is prohibited on Immunefi. Quote the wording you will pick in the form.</p>
+          </div>
+          <div class="field">
+            <label for="riskBreakdown">Risk breakdown <span class="opt">capital, preconditions, privileges, downgrade clauses</span></label>
+            <textarea id="riskBreakdown" rows="3" placeholder="Difficulty, preconditions and how each is reached, privileges needed, downgrade clauses checked."></textarea>
+          </div>
+        </div>
+        <div data-platforms="cantina">
+          <div class="field">
+            <label for="likelihoodText">Likelihood explanation</label>
+            <textarea id="likelihoodText" rows="3" placeholder="Who triggers it, what they need, and how each precondition is reached from the current state."></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span>3</span> The finding</legend>
+        <div class="field">
+          <label for="title">Title <span class="opt">mechanism + function + consequence</span></label>
+          <input type="text" id="title" placeholder="Reentrancy in `withdraw` lets an attacker drain the vault">
+          <p class="hint"><span id="title-count">0</span> characters<span id="title-limit-note" hidden> · CodeHawks asks for under 250</span></p>
+        </div>
+        <div class="field">
+          <label for="summary"><span id="summary-label">Brief/Intro</span></label>
+          <textarea id="summary" rows="4" placeholder="What is broken, in which contract, what an attacker does, and who loses what."></textarea>
+          <p class="hint" id="summary-hint">One short paragraph. The triager decides here whether to keep reading.</p>
+        </div>
+        <div class="field">
+          <label for="details"><span id="details-label">Vulnerability details</span></label>
+          <textarea id="details" rows="7" placeholder="Root cause, the smallest code excerpt in a fenced code block, why existing checks do not stop the attack."></textarea>
+        </div>
+        <div class="field" data-platforms="cantina">
+          <label for="attackPath">Attack path <span class="opt">numbered steps</span></label>
+          <textarea id="attackPath" rows="4" placeholder="1. Actor calls `function` with … state after the call.&#10;2. …&#10;3. Final state, with the number."></textarea>
+        </div>
+        <div class="field">
+          <label for="impactText">Impact and loss</label>
+          <textarea id="impactText" rows="4" placeholder="Who loses what, how much, in which token or currency, at which block or price. The number your PoC measures."></textarea>
+          <p class="hint">Quantify it. Include what you do not claim, what is mocked, and what would break the path.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span>4</span> Proof of concept</legend>
+        <label class="check"><input type="checkbox" id="localForkChecked"> <span>I ran the PoC locally — a fork or the contest repo, never mainnet or a public testnet.</span></label>
+        <div class="two-col">
+          <div class="field">
+            <label for="pocFile">Test file</label>
+            <input type="text" id="pocFile" placeholder="test/ExampleVault.t.sol" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="pocRequirements">Extra requirements to run it</label>
+            <input type="text" id="pocRequirements" placeholder="Foundry, RPC_URL for the fork block">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pocCommand">Run command</label>
