@@ -33,7 +33,7 @@
 <section class="wrap section">
   <p class="eyebrow">Template guide · checked 19 December 2026</p>
   <h1>The CodeHawks report template, section by section.</h1>
-  <p class="lede">These five sections come from the Cyfrin CodeHawks guide How to Present Your Findings. Here is what to write in each one, and the rule that gets a finding closed. CodeHawks contests are time-boxed, so read the live contest page before you submit. Its rules win over this page.</p>
+  <p class="lede">These five sections come from the Cyfrin CodeHawks guide <a href="https://docs.codehawks.com/hawks-auditors/how-to-write-and-submit-a-finding" target="_blank" rel="noopener">How to Present Your Findings</a>. Here is what to write in each one, and the rule that gets a finding closed. CodeHawks contests are time-boxed, so read the live contest page before you submit. Its rules win over this page.</p>
 </section>
 
 <section class="wrap section">
@@ -74,5 +74,3 @@
   <div class="hero-cta">
     <a class="btn btn-primary" href="index.html#builder">Build your CodeHawks report free</a>
     <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/triage-ready-audit-pack?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=codehawks-template&amp;utm_content=pack" target="_blank" rel="noopener">Get the $12 Triage-Ready Audit Pack</a>
-    <a class="btn btn-quiet" href="https://ultiwrite.gumroad.com/l/audit-submission-pack-review?utm_source=auditpack-builder&amp;utm_medium=guide&amp;utm_campaign=codehawks-template&amp;utm_content=review" target="_blank" rel="noopener">$99 human review</a>
-  </div>
