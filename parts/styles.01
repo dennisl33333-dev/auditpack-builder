@@ -54,6 +54,9 @@ details p{padding:0 0 13px;margin:0;color:var(--muted);font-size:.92rem}
   .site-header nav{display:none}
   .hero{margin-left:auto}
 }
+@media (min-width:961px) and (max-width:1040px){
+  html[data-page] .site-header nav{display:none}
+}
 @media (max-width:620px){
   .two-col{grid-template-columns:1fr}
   .platform-tabs{grid-template-columns:1fr}
