@@ -1,3 +1,4 @@
+  <p>Pin the full 40-character commit. Name the asset exactly as the scope list does, with its URL or address. Name the file and line range. Check the known issues: the README, acknowledged risks, linked audits and public issues. Name the closest known issue and say why this finding differs.</p>
   <p>Watch the clock: Cantina contests close at a set time, and a complete report that arrives late earns nothing. Re-read the contest page on submit day, because each contest adds its own rules.</p>
   <div class="hero-cta">
     <a class="btn btn-primary" href="index.html#builder">Build your Cantina finding free</a>
