@@ -17,7 +17,7 @@ p{margin:0 0 1em}
 .site-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:20}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.site-header nav{display:flex;gap:22px;font-size:.9rem;flex-wrap:wrap}
+.site-header nav{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap}
 .site-header nav a{color:var(--muted);text-decoration:none}
 .site-header nav a:hover{color:var(--ink)}
 
