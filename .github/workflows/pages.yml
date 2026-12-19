@@ -28,7 +28,7 @@ jobs:
           cat parts/checklist.* > _site/checklist.html
           cat parts/app.* > _site/app.js
           cat parts/engine.* > _site/engine.js
-          cp styles.css robots.txt sitemap.xml _site/
+          cp styles.css robots.txt sitemap.xml 1c132a0495f82b9d309c7cb29e6a98c7.txt _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
