@@ -1,0 +1,106 @@
+          <input type="text" id="pocCommand" placeholder="forge test --match-test testReentrancyDrainsVault -vvv" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="pocCode">PoC code <span class="opt">runnable</span></label>
+          <textarea id="pocCode" rows="6" class="mono" placeholder="Paste the test, script or contract. Code fences are added for you." spellcheck="false"></textarea>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="pocOutput">PoC output</label>
+            <textarea id="pocOutput" rows="3" class="mono" placeholder="Paste the run log." spellcheck="false"></textarea>
+          </div>
+          <div class="field">
+            <label for="pocExpected">Output vs expected</label>
+            <textarea id="pocExpected" rows="3" placeholder="Expected: … Actual: …"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span>5</span> Fix and references</legend>
+        <div class="field">
+          <label for="recommendation">Recommendation</label>
+          <textarea id="recommendation" rows="4" placeholder="The change, in the file and function it belongs to. A diff fits well here."></textarea>
+        </div>
+        <div class="field" data-platforms="codehawks">
+          <label for="toolsUsed">Tools used</label>
+          <input type="text" id="toolsUsed" placeholder="Foundry, Slither, manual review">
+        </div>
+        <div class="field">
+          <label for="references">References <span class="opt">optional</span></label>
+          <textarea id="references" rows="2" placeholder="Links to docs, audits or code you relied on."></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span>6</span> Known issues and limits</legend>
+        <label class="check"><input type="checkbox" id="knownIssuesChecked"> <span>I checked the known issues: the README, acknowledged risks, linked audits and public issues.</span></label>
+        <div class="field">
+          <label for="knownIssuesNote">Closest known issue and why this differs <span class="opt">optional</span></label>
+          <textarea id="knownIssuesNote" rows="2" placeholder="What you searched, the nearest match, and the difference."></textarea>
+        </div>
+        <div class="field">
+          <label for="limitations">Limits and non-claims <span class="opt">optional</span></label>
+          <textarea id="limitations" rows="3" placeholder="Not claimed: … Mocked or assumed: … Stops working when: …"></textarea>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="result-card" id="result" aria-live="polite">
+      <div class="result-top">
+        <div>
+          <p class="eyebrow">Readiness</p>
+          <h2 id="result-title">Start filling the form</h2>
+          <p id="result-sub" class="muted small">Or load the sample to see a finished pack.</p>
+        </div>
+        <span id="status-badge" class="badge badge-empty">Empty</span>
+      </div>
+      <div id="checks" class="checks"></div>
+      <div class="preview-head">
+        <h3>Report preview</h3>
+        <div class="preview-actions">
+          <button id="copy-markdown" class="btn btn-small" type="button">Copy Markdown</button>
+          <button id="download-markdown" class="btn btn-small btn-quiet" type="button">Download .md</button>
+        </div>
+      </div>
+      <pre id="report-preview" class="report" tabindex="0"></pre>
+      <p class="small muted result-note">The readiness check covers completeness and format only. It is not a validity review. Judges decide validity, severity and rewards.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="checks" class="wrap section">
+  <p class="eyebrow">What it checks</p>
+  <h2>What a triager looks for, answered before they ask.</h2>
+  <p class="lede narrow">Every check is deterministic. It reads your own words. It does not guess whether the bug is real.</p>
+  <div class="cards-3">
+    <article class="info-card">
+      <h3>Scope is pinned</h3>
+      <p>The asset is named exactly as the program lists it. The commit is a full 40-character hash. The file and line range point at the root cause.</p>
+    </article>
+    <article class="info-card">
+      <h3>Impact is quoted and quantified</h3>
+      <p>The Immunefi impact is quoted from the program's own list. The loss names who loses what, how much, in which token or currency.</p>
+    </article>
+    <article class="info-card">
+      <h3>Severity is defended</h3>
+      <p>For Cantina, your severity is compared with the published likelihood × impact matrix. A mismatch is flagged before a judge flags it.</p>
+    </article>
+    <article class="info-card">
+      <h3>The PoC is runnable</h3>
+      <p>Code, not pseudocode. The run command, the output, and the line that sets output against what was expected. High and Medium findings need it on Cantina and Immunefi.</p>
+    </article>
+    <article class="info-card">
+      <h3>Known issues are checked</h3>
+      <p>The closest known issue or audit finding and the difference. The most common rejection gets answered before it is raised.</p>
+    </article>
+    <article class="info-card">
+      <h3>Submission hygiene</h3>
+      <p>No TODO or [insert] placeholders. No link-only explanation. Title within the platform's length limit. Speculation about future code is called out.</p>
+    </article>
+  </div>
+</section>
+
+<section id="sources" class="wrap section">
+  <p class="eyebrow">Format sources</p>
+  <h2>Where each structure comes from, checked 19 December 2026.</h2>
